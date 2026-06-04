@@ -7,11 +7,12 @@ public class DataHandler {
 
     private final Lock lock = new ReentrantLock();
 
-    public int modify(int num) {
+    public void modify(int[] numbers) {
         lock.lock();
         try {
-            num = num * 3;
-            return num;
+            for (int i = 0; i < numbers.length; i++) {
+                numbers[i] = numbers[i] * 3;
+            }
         } finally {
             lock.unlock();
         }

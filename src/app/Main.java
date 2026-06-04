@@ -1,24 +1,25 @@
 package app;
 
+import java.util.Arrays;
+
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         int[] numbers = new DataRepository().getData();
         DataHandler dataHandler = new DataHandler();
 
-        Runnable task = () -> {
-            for (int num : numbers) {
-                System.out.println("Initial value is " + num);
-                int newNum = dataHandler.modify(num);
-                System.out.println("New value is " + newNum);
-            }
-        };
+        System.out.println("Initial values: " + Arrays.toString(numbers));
 
-        Thread thread1 = new Thread(task);
-        Thread thread2 = new Thread(task);
+        Thread thread1 = new Thread(() -> dataHandler.modify(numbers));
+        Thread thread2 = new Thread(() -> dataHandler.modify(numbers));
 
         thread1.start();
         thread2.start();
+
+        thread1.join();
+        thread2.join();
+
+        System.out.println("New values: " + Arrays.toString(numbers));
     }
 }
 
